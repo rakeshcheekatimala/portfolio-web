@@ -22,6 +22,9 @@ describe('Header', () => {
     const caseStudiesLink = screen.getAllByRole('link', { name: /case studies/i })[0]
     expect(caseStudiesLink).toHaveAttribute('href', '/projects')
 
+    const skillsLink = screen.getAllByRole('link', { name: /skills/i })[0]
+    expect(skillsLink).toHaveAttribute('href', '/skills')
+
     const writingLink = screen.getAllByRole('link', { name: /writing/i })[0]
     expect(writingLink).toHaveAttribute('href', '/writing')
     
