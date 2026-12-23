@@ -25,7 +25,7 @@
     {
       "id": "production-shipping",
       "label": "Production Shipping",
-      "description": "Hardened deployment workflows with explicit runtime and secret boundaries."
+      "description": "Release verification and deployment workflows with explicit evidence and runtime boundaries."
     },
     {
       "id": "writing-and-distribution",
@@ -33,7 +33,7 @@
       "description": "Editorial craft and visual promotion without generic AI polish."
     }
   ],
-  "skillCount": 7,
+  "skillCount": 8,
   "skills": [
     {
       "slug": "build-evidence-gated-agent-workflows",
@@ -55,6 +55,7 @@
         "safety"
       ],
       "demoPath": null,
+      "guidePath": null,
       "installCommand": "npx skills add rakeshcheekatimala/skills --skill build-evidence-gated-agent-workflows",
       "skillPath": "skills/build-evidence-gated-agent-workflows/SKILL.md",
       "anatomy": {
@@ -89,6 +90,7 @@
         "red-teaming"
       ],
       "demoPath": null,
+      "guidePath": null,
       "installCommand": "npx skills add rakeshcheekatimala/skills --skill audit-agent-skill-packages",
       "skillPath": "skills/audit-agent-skill-packages/SKILL.md",
       "anatomy": {
@@ -123,6 +125,7 @@
         "python"
       ],
       "demoPath": "skills/visual-tutor/examples/agent-skills/index.html",
+      "guidePath": null,
       "installCommand": "npx skills add rakeshcheekatimala/skills --skill visual-tutor",
       "skillPath": "skills/visual-tutor/SKILL.md",
       "anatomy": {
@@ -168,6 +171,7 @@
         "poc"
       ],
       "demoPath": null,
+      "guidePath": null,
       "installCommand": "npx skills add rakeshcheekatimala/skills --skill explorer",
       "skillPath": "skills/explorer/SKILL.md",
       "anatomy": {
@@ -202,6 +206,7 @@
         "deployment"
       ],
       "demoPath": null,
+      "guidePath": null,
       "installCommand": "npx skills add rakeshcheekatimala/skills --skill deploy-nextjs-opennext-cloudflare",
       "skillPath": "skills/deploy-nextjs-opennext-cloudflare/SKILL.md",
       "anatomy": {
@@ -235,6 +240,7 @@
         "style"
       ],
       "demoPath": null,
+      "guidePath": null,
       "installCommand": "npx skills add rakeshcheekatimala/skills --skill no-dash-style",
       "skillPath": "skills/no-dash-style/SKILL.md",
       "anatomy": {
@@ -267,6 +273,7 @@
         "images"
       ],
       "demoPath": null,
+      "guidePath": null,
       "installCommand": "npx skills add rakeshcheekatimala/skills --skill article-poster-image",
       "skillPath": "skills/article-poster-image/SKILL.md",
       "anatomy": {
@@ -277,6 +284,54 @@
         "testScripts": [],
         "assets": [],
         "hasExamples": false
+      }
+    },
+    {
+      "slug": "release-check",
+      "name": "release-check",
+      "displayName": "Release Check",
+      "shortDescription": "Verify releases using each project’s own tests and evidence",
+      "description": "Plan or run project-specific release verification, focused regression checks, pre-merge checks and CI setup across software, data, infrastructure and documentation projects. Use when asked to assess readiness or automate quality checks. Does not deploy or publish.",
+      "defaultPrompt": "Use $release-check to verify this project for release and report failures, missing checks and evidence.",
+      "invocation": "auto-or-explicit",
+      "category": "production-shipping",
+      "order": 8,
+      "featured": true,
+      "painSolved": "A green build can hide skipped checks, stale evidence or untested consumers. Repeating full builds during every edit also wastes time.",
+      "keyPrinciple": "Use focused checks during development and require fresh evidence for every applicable target before release.",
+      "tags": [
+        "release",
+        "testing",
+        "quality",
+        "automation"
+      ],
+      "demoPath": "skills/release-check/assets/workflow.html",
+      "guidePath": "skills/release-check/README.md",
+      "installCommand": "npx skills add rakeshcheekatimala/skills --skill release-check",
+      "skillPath": "skills/release-check/SKILL.md",
+      "anatomy": {
+        "skillMdLines": 50,
+        "approxTokens": 1398,
+        "references": [
+          "automation.md",
+          "projects.md",
+          "usage.md",
+          "web.md"
+        ],
+        "scripts": [
+          "candidate.py",
+          "check.py",
+          "tour.py"
+        ],
+        "testScripts": [
+          "test_candidate.py",
+          "test_check.py"
+        ],
+        "assets": [
+          "release-check-demo.gif",
+          "workflow.html"
+        ],
+        "hasExamples": true
       }
     }
   ],

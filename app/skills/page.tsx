@@ -4,13 +4,13 @@ import { ArrowUpRight, ShieldCheck, Stack, Terminal } from '@phosphor-icons/reac
 import Reveal from '@components/Reveal'
 import SkillInstallBar from '@components/SkillInstallBar'
 import SkillsCatalog from '@components/SkillsCatalog'
-import { getSkillRepoUrl, getSkillsCatalog } from '../../lib/skills'
+import { getSkillRepoUrl, getSkillsCatalog, SKILLS_SITE } from '../../lib/skills'
 
 export const metadata: Metadata = {
   title: 'Agent Skills - Rakesh Cheekatimala',
   description:
     'Evidence-gated, deterministic Agent Skills distilled from production work. Installable via npx skills for Claude Code, Codex, and Cursor.',
-  alternates: { canonical: '/skills' },
+  alternates: { canonical: `${SKILLS_SITE}/skills` },
   openGraph: {
     title: 'Agent Skills - Rakesh Cheekatimala',
     description:

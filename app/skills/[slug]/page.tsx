@@ -5,17 +5,17 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Sparkle } from '@phosphor-icons/re
 import Reveal from '@components/Reveal'
 import SkillInstallBar from '@components/SkillInstallBar'
 import {
-  getFallbackSkillsCatalog,
   getLocalDemoHref,
   getSkillGithubUrl,
   getSkillMarkdown,
   getSkillsCatalog,
+  SKILLS_SITE,
 } from '../../../lib/skills'
 
 type Params = { params: { slug: string } }
 
-export function generateStaticParams() {
-  const catalog = getFallbackSkillsCatalog()
+export async function generateStaticParams() {
+  const catalog = await getSkillsCatalog()
   return catalog.skills.map((skill) => ({ slug: skill.slug }))
 }
 
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return {
     title: `${skill.displayName} - Agent Skill - Rakesh Cheekatimala`,
     description: skill.shortDescription,
-    alternates: { canonical: `/skills/${skill.slug}` },
+    alternates: { canonical: `${SKILLS_SITE}/skills/${skill.slug}` },
     openGraph: {
       title: `${skill.displayName} - Agent Skill`,
       description: skill.shortDescription,
@@ -147,6 +147,21 @@ export default async function SkillDetailPage({ params }: Params) {
                 </div>
               </section>
             </Reveal>
+          ) : null}
+
+          {skill.guidePath || (skill.demoPath && !localDemoHref) ? (
+            <section className="mt-12 flex flex-wrap gap-4 border-t border-line pt-8" aria-label="Guides and demos">
+              {skill.guidePath ? (
+                <Link className="text-sm font-semibold text-accent underline" href={getSkillGithubUrl(skill.guidePath)}>
+                  Read the quick start
+                </Link>
+              ) : null}
+              {skill.demoPath && !localDemoHref ? (
+                <Link className="text-sm font-semibold text-accent underline" href={getSkillGithubUrl(skill.demoPath)}>
+                  View the demo file
+                </Link>
+              ) : null}
+            </section>
           ) : null}
 
           <Reveal index={4}>

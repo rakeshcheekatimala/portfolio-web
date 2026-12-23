@@ -15,6 +15,7 @@ describe('SkillsPage', () => {
     expect(screen.getByText('Audit Agent Skill Packages')).toBeInTheDocument()
     expect(screen.getByText('Visual Tutor')).toBeInTheDocument()
     expect(screen.getByText('Explorer')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /release check/i })).toHaveAttribute('href', '/skills/release-check')
   })
 
   it('filters skills by discipline tab', async () => {

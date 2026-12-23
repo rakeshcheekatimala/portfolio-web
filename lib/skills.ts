@@ -31,6 +31,7 @@ export type SkillEntry = {
   keyPrinciple: string
   tags: string[]
   demoPath: string | null
+  guidePath?: string | null
   installCommand: string
   skillPath: string
   anatomy: SkillAnatomy
@@ -63,6 +64,8 @@ export type SkillsCatalogData = {
   caseStudies: SkillCaseStudy[]
 }
 
+export const SKILLS_SITE = 'https://www.rakeshcheekatimala.space'
+const CATALOG_REVALIDATE_SECONDS = 300
 const RAW_BASE = 'https://raw.githubusercontent.com/rakeshcheekatimala/skills/main'
 const GITHUB_BASE = 'https://github.com/rakeshcheekatimala/skills'
 
@@ -92,7 +95,7 @@ export async function getSkillsCatalog(): Promise<SkillsCatalogData> {
 
   try {
     const response = await fetch(`${RAW_BASE}/catalog.json`, {
-      next: { revalidate: 3600 },
+      next: { revalidate: CATALOG_REVALIDATE_SECONDS },
     })
 
     if (!response.ok) {
@@ -117,7 +120,7 @@ export async function getSkillMarkdown(skillPath: string): Promise<string | null
 
   try {
     const response = await fetch(`${RAW_BASE}/${skillPath}`, {
-      next: { revalidate: 3600 },
+      next: { revalidate: CATALOG_REVALIDATE_SECONDS },
     })
     if (!response.ok) return null
     return await response.text()
